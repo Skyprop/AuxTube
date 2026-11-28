@@ -1,0 +1,38 @@
+name: Build and release
+
+permissions:
+  contents: write
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    name: Build for Windows
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows app
+        run: npm run windows:build -- --publish never
+
+      - name: Upload Windows artifacts to release
+        run: |
+          gh release upload ${{ github.event.release.tag_name }} dist/AuxTube-Setup.exe --clobber
+          gh release upload ${{ github.event.release.tag_name }} dist/AuxTube-Setup.exe.blockmap --clobber
+          gh release upload ${{ github.event.release.tag_name }} dist/AuxTube-x64-Portable.zip --clobber
+          gh release upload ${{ github.event.release.tag_name }} dist/latest.yml --clobber
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

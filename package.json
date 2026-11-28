@@ -1,0 +1,152 @@
+{
+    "name": "auxtube",
+    "version": "1.0.0",
+    "description": "YouTube for TV on your PC, cast from your phone, with an output picker and volume bar (VacuumTube mod)",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "electron .",
+        "test": "node --test",
+        "windows:build": "electron-builder --win",
+        "mac:build": "electron-builder --mac",
+        "linux:build": "electron-builder --linux",
+        "linux:build-unpacked": "electron-builder --linux --dir",
+        "linux:build-appimage": "electron-builder --linux appimage"
+    },
+    "keywords": [],
+    "author": "Skyprop (based on VacuumTube by shy)",
+    "license": "MIT",
+    "desktopName": "io.github.skyprop.AuxTube",
+    "build": {
+        "appId": "io.github.skyprop.AuxTube",
+        "productName": "AuxTube",
+        "artifactName": "AuxTube-${arch}.${ext}",
+        "linux": {
+            "icon": "./assets/icon.svg",
+            "synopsis": "Watch and explore videos on YouTube",
+            "category": "AudioVideo",
+            "desktop": {
+                "entry": {
+                    "Name": "AuxTube",
+                    "Type": "Application",
+                    "Categories": "AudioVideo;",
+                    "Keywords": "YouTube;YT;"
+                }
+            },
+            "syncDesktopName": true,
+            "maintainer": "Skyprop",
+            "target": [
+                {
+                    "target": "deb",
+                    "arch": [
+                        "x64",
+                        "arm64"
+                    ]
+                },
+                {
+                    "target": "tar.gz",
+                    "arch": [
+                        "x64",
+                        "arm64"
+                    ]
+                },
+                {
+                    "target": "AppImage",
+                    "arch": [
+                        "x64",
+                        "arm64"
+                    ]
+                }
+            ]
+        },
+        "win": {
+            "icon": "./assets/icon.ico",
+            "artifactName": "AuxTube-${arch}-Portable.zip",
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                },
+                {
+                    "target": "zip",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ]
+        },
+        "nsis": {
+            "artifactName": "AuxTube-Setup.${ext}",
+            "uninstallDisplayName": "AuxTube",
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "allowElevation": true,
+            "perMachine": false
+        },
+        "mac": {
+            "icon": "./assets/icon.icns",
+            "category": "public.app-category.video",
+            "electronLanguages": [
+                "en",
+                "de",
+                "nl",
+                "tr",
+                "hr",
+                "sv",
+                "id",
+                "sr"
+            ],
+            "files": [
+                "src/**",
+                "locale/*.json",
+                "assets/icon.png"
+            ],
+            "entitlements": "build/entitlements.mac.plist",
+            "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+            "extendInfo": {
+                "NSMicrophoneUsageDescription": "AuxTube uses the microphone only when you use YouTube voice search."
+            },
+            "target": [
+                {
+                    "target": "dmg",
+                    "arch": [
+                        "x64",
+                        "arm64",
+                        "universal"
+                    ]
+                },
+                {
+                    "target": "zip",
+                    "arch": [
+                        "x64",
+                        "arm64",
+                        "universal"
+                    ]
+                }
+            ]
+        },
+        "toolsets": {
+            "appimage": "1.0.3"
+        },
+        "appImage": {
+            "executableArgs": [
+                "--no-sandbox"
+            ]
+        },
+        "publish": {
+            "provider": "github",
+            "owner": "Skyprop",
+            "repo": "AuxTube"
+        }
+    },
+    "devDependencies": {
+        "electron": "^45.3.2",
+        "electron-builder": "^26.17.0"
+    },
+    "dependencies": {
+        "chokidar": "^6.0.0",
+        "electron-updater": "^6.8.11",
+        "string-argv": "^0.3.2"
+    }
+}
